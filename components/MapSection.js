@@ -11,7 +11,7 @@ export default function MapSection({
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch">
           {/* Address & Action Card */}
-          <div className="lg:col-span-5 flex flex-col justify-between rounded-3xl border border-line bg-surface p-7 sm:p-9 space-y-6">
+          <div className="lg:col-span-5 flex flex-col justify-between rounded-3xl border border-line bg-surface p-6 sm:p-9 space-y-6">
             <div className="space-y-4">
               <span className="inline-flex items-center rounded-full bg-soft-blue px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-primary">
                 Hospital Location
@@ -23,12 +23,12 @@ export default function MapSection({
                 {subheading}
               </p>
 
-              <div className="space-y-4 pt-2">
-                <div className="flex items-start gap-3.5 rounded-2xl border border-line bg-white p-4">
+              <div className="space-y-3.5 pt-2">
+                <div className="flex items-start gap-3.5 rounded-2xl border border-line bg-white p-4 transition-colors hover:border-primary/30">
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-soft-blue text-primary">
                     <MapPin className="h-5 w-5" aria-hidden="true" />
                   </span>
-                  <div>
+                  <div className="min-w-0">
                     <p className="text-xs font-semibold uppercase tracking-wider text-muted">
                       Full Address
                     </p>
@@ -38,11 +38,11 @@ export default function MapSection({
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3.5 rounded-2xl border border-line bg-white p-4">
+                <div className="flex items-start gap-3.5 rounded-2xl border border-line bg-white p-4 transition-colors hover:border-primary/30">
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-soft-blue text-primary">
                     <Phone className="h-5 w-5" aria-hidden="true" />
                   </span>
-                  <div>
+                  <div className="min-w-0">
                     <p className="text-xs font-semibold uppercase tracking-wider text-muted">
                       Telephone
                     </p>
@@ -55,11 +55,11 @@ export default function MapSection({
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3.5 rounded-2xl border border-line bg-white p-4">
+                <div className="flex items-start gap-3.5 rounded-2xl border border-line bg-white p-4 transition-colors hover:border-primary/30">
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-soft-blue text-primary">
                     <Clock className="h-5 w-5" aria-hidden="true" />
                   </span>
-                  <div>
+                  <div className="min-w-0">
                     <p className="text-xs font-semibold uppercase tracking-wider text-muted">
                       Availability Listing
                     </p>
@@ -98,11 +98,11 @@ export default function MapSection({
 
           {/* Embedded Address-Based Map Container */}
           <div className="lg:col-span-7 flex flex-col overflow-hidden rounded-3xl border border-line bg-soft-blue/30 shadow-xs">
-            <div className="relative min-h-[340px] sm:min-h-[420px] flex-1 w-full bg-soft-blue">
+            <div className="relative min-h-[280px] sm:min-h-[420px] flex-1 w-full bg-soft-blue">
               <iframe
                 title="Map showing Station Rd, Shramik Nagar, Ghoti, Ghoti Budruk, Maharashtra 422402"
                 src={HOSPITAL_CONFIG.map.embedUrl}
-                className="h-full w-full min-h-[340px] sm:min-h-[420px] border-0"
+                className="h-full w-full min-h-[280px] sm:min-h-[420px] border-0"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
               />

@@ -127,7 +127,7 @@ export default function ContactSection() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="rounded-3xl border border-line bg-white p-6 sm:p-9 shadow-sm space-y-5"
+      className="rounded-3xl border border-line bg-white p-5 sm:p-9 shadow-sm space-y-5"
     >
       <div className="space-y-1.5 border-b border-line pb-4">
         <h2 className="font-heading text-2xl font-bold text-navy">
@@ -163,7 +163,7 @@ export default function ContactSection() {
             onChange={handleChange}
             disabled={status === "submitting"}
             aria-invalid={Boolean(errors.fullName)}
-            className="w-full rounded-xl border border-line bg-surface/50 px-4 py-3 text-sm text-ink focus:bg-white focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+            className="w-full rounded-xl border border-line bg-surface/50 px-4 py-3 text-base sm:text-sm text-ink focus:bg-white focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
           />
           {errors.fullName && (
             <p className="mt-1 text-xs font-medium text-red-600">{errors.fullName}</p>
@@ -184,7 +184,7 @@ export default function ContactSection() {
             onChange={handleChange}
             disabled={status === "submitting"}
             aria-invalid={Boolean(errors.mobile)}
-            className="w-full rounded-xl border border-line bg-surface/50 px-4 py-3 text-sm text-ink focus:bg-white focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+            className="w-full rounded-xl border border-line bg-surface/50 px-4 py-3 text-base sm:text-sm text-ink focus:bg-white focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
           />
           {errors.mobile && (
             <p className="mt-1 text-xs font-medium text-red-600">{errors.mobile}</p>
@@ -204,7 +204,7 @@ export default function ContactSection() {
             onChange={handleChange}
             disabled={status === "submitting"}
             aria-invalid={Boolean(errors.email)}
-            className="w-full rounded-xl border border-line bg-surface/50 px-4 py-3 text-sm text-ink focus:bg-white focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+            className="w-full rounded-xl border border-line bg-surface/50 px-4 py-3 text-base sm:text-sm text-ink focus:bg-white focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
           />
           {errors.email && (
             <p className="mt-1 text-xs font-medium text-red-600">{errors.email}</p>
@@ -221,7 +221,7 @@ export default function ContactSection() {
             value={formData.subject}
             onChange={handleChange}
             disabled={status === "submitting"}
-            className="w-full rounded-xl border border-line bg-surface/50 px-4 py-3 text-sm text-ink focus:bg-white focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+            className="w-full rounded-xl border border-line bg-surface/50 px-4 py-3 text-base sm:text-sm text-ink focus:bg-white focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
           >
             <option value="General Hospital Enquiry">General Hospital Enquiry</option>
             <option value="Department / Service Information">
@@ -249,7 +249,7 @@ export default function ContactSection() {
             onChange={handleChange}
             disabled={status === "submitting"}
             aria-invalid={Boolean(errors.message)}
-            className="w-full rounded-xl border border-line bg-surface/50 px-4 py-3 text-sm text-ink focus:bg-white focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+            className="w-full rounded-xl border border-line bg-surface/50 px-4 py-3 text-base sm:text-sm text-ink focus:bg-white focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
           />
           {errors.message && (
             <p className="mt-1 text-xs font-medium text-red-600">{errors.message}</p>

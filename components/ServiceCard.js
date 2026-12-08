@@ -11,9 +11,15 @@ export default function ServiceCard({
   actionLabel = "Enquire Now",
 }) {
   return (
-    <article className="group flex h-full flex-col justify-between rounded-2xl border border-line bg-white p-6 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-primary/35 hover:shadow-[0_16px_36px_-12px_rgba(16,42,67,0.12)]">
+    <article className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-line bg-white p-6 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_18px_40px_-14px_rgba(16,42,67,0.14)]">
+      {/* Subtle top hover accent line */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-primary to-secondary scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100"
+      />
+
       <div className="space-y-4">
-        <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-soft-blue text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-white">
+        <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-soft-blue text-primary ring-1 ring-primary/10 transition-all duration-300 group-hover:bg-primary group-hover:text-white group-hover:scale-105">
           <IconResolver name={icon} className="h-6 w-6" />
         </div>
 

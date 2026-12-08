@@ -35,7 +35,7 @@ export default function Button({
   ...props
 }) {
   const baseClasses =
-    "inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-all duration-200 active:scale-[0.99] disabled:opacity-60 disabled:pointer-events-none whitespace-nowrap";
+    "inline-flex items-center justify-center gap-2 rounded-xl font-semibold text-center transition-all duration-200 active:scale-[0.985] disabled:opacity-60 disabled:pointer-events-none whitespace-normal sm:whitespace-nowrap";
   const classes = `${baseClasses} ${VARIANTS[variant] || VARIANTS.primary} ${
     SIZES[size] || SIZES.md
   } ${className}`;

@@ -5,8 +5,8 @@ export default function Logo({ variant = "dark", href = "/" }) {
   const isLight = variant === "light";
 
   const content = (
-    <span className="inline-flex items-center gap-3 group">
-      <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-navy shadow-sm ring-1 ring-secondary/30 transition-transform duration-200 group-hover:scale-[1.03]">
+    <span className="inline-flex items-center gap-2.5 sm:gap-3 group min-w-0">
+      <span className="relative flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-navy shadow-sm ring-1 ring-secondary/30 transition-transform duration-200 group-hover:scale-[1.03]">
         <svg
           width="40"
           height="40"
@@ -14,7 +14,7 @@ export default function Logo({ variant = "dark", href = "/" }) {
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
           aria-hidden="true"
-          className="h-10 w-10"
+          className="h-9 w-9 sm:h-10 sm:w-10"
         >
           <rect width="44" height="44" rx="12" fill={isLight ? "#0F2942" : "#102A43"} />
           <rect
@@ -40,16 +40,16 @@ export default function Logo({ variant = "dark", href = "/" }) {
           />
         </svg>
       </span>
-      <span className="flex flex-col leading-tight">
+      <span className="flex flex-col leading-tight min-w-0">
         <span
-          className={`font-heading text-[15px] sm:text-base font-bold tracking-tight ${
+          className={`font-heading text-[13.5px] min-[390px]:text-[15px] sm:text-base font-bold tracking-tight truncate ${
             isLight ? "text-white" : "text-navy"
           }`}
         >
           {HOSPITAL_CONFIG.name}
         </span>
         <span
-          className={`text-[11px] font-medium tracking-wide uppercase ${
+          className={`text-[10px] sm:text-[11px] font-medium tracking-wide uppercase ${
             isLight ? "text-soft-blue/80" : "text-primary"
           }`}
         >

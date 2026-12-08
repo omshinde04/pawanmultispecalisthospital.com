@@ -229,7 +229,7 @@ export default function AppointmentForm({ initialService = "" }) {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="rounded-3xl border border-line bg-white p-6 sm:p-9 shadow-sm space-y-6"
+      className="rounded-3xl border border-line bg-white p-5 sm:p-9 shadow-sm space-y-6"
     >
       <div className="space-y-2 border-b border-line pb-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -277,7 +277,7 @@ export default function AppointmentForm({ initialService = "" }) {
             disabled={status === "submitting"}
             aria-invalid={Boolean(errors.fullName)}
             aria-describedby={errors.fullName ? "appt-fullName-error" : undefined}
-            className={`w-full rounded-xl border bg-surface/50 px-4 py-3 text-sm text-ink placeholder:text-muted/70 transition-colors focus:bg-white focus:outline-none focus:ring-2 ${
+            className={`w-full rounded-xl border bg-surface/50 px-4 py-3 text-base sm:text-sm text-ink placeholder:text-muted/70 transition-colors focus:bg-white focus:outline-none focus:ring-2 ${
               errors.fullName
                 ? "border-red-400 focus:ring-red-200"
                 : "border-line focus:border-primary focus:ring-primary/20"
@@ -311,7 +311,7 @@ export default function AppointmentForm({ initialService = "" }) {
             disabled={status === "submitting"}
             aria-invalid={Boolean(errors.mobile)}
             aria-describedby={errors.mobile ? "appt-mobile-error" : undefined}
-            className={`w-full rounded-xl border bg-surface/50 px-4 py-3 text-sm text-ink placeholder:text-muted/70 transition-colors focus:bg-white focus:outline-none focus:ring-2 ${
+            className={`w-full rounded-xl border bg-surface/50 px-4 py-3 text-base sm:text-sm text-ink placeholder:text-muted/70 transition-colors focus:bg-white focus:outline-none focus:ring-2 ${
               errors.mobile
                 ? "border-red-400 focus:ring-red-200"
                 : "border-line focus:border-primary focus:ring-primary/20"
@@ -343,7 +343,7 @@ export default function AppointmentForm({ initialService = "" }) {
             disabled={status === "submitting"}
             aria-invalid={Boolean(errors.email)}
             aria-describedby={errors.email ? "appt-email-error" : undefined}
-            className={`w-full rounded-xl border bg-surface/50 px-4 py-3 text-sm text-ink placeholder:text-muted/70 transition-colors focus:bg-white focus:outline-none focus:ring-2 ${
+            className={`w-full rounded-xl border bg-surface/50 px-4 py-3 text-base sm:text-sm text-ink placeholder:text-muted/70 transition-colors focus:bg-white focus:outline-none focus:ring-2 ${
               errors.email
                 ? "border-red-400 focus:ring-red-200"
                 : "border-line focus:border-primary focus:ring-primary/20"
@@ -372,7 +372,7 @@ export default function AppointmentForm({ initialService = "" }) {
             disabled={status === "submitting"}
             aria-invalid={Boolean(errors.service)}
             aria-describedby={errors.service ? "appt-service-error" : undefined}
-            className={`w-full rounded-xl border bg-surface/50 px-4 py-3 text-sm text-ink transition-colors focus:bg-white focus:outline-none focus:ring-2 ${
+            className={`w-full rounded-xl border bg-surface/50 px-4 py-3 text-base sm:text-sm text-ink transition-colors focus:bg-white focus:outline-none focus:ring-2 ${
               errors.service
                 ? "border-red-400 focus:ring-red-200"
                 : "border-line focus:border-primary focus:ring-primary/20"
@@ -414,7 +414,7 @@ export default function AppointmentForm({ initialService = "" }) {
             disabled={status === "submitting"}
             aria-invalid={Boolean(errors.preferredDate)}
             aria-describedby={errors.preferredDate ? "appt-date-error" : undefined}
-            className={`w-full rounded-xl border bg-surface/50 px-4 py-3 text-sm text-ink transition-colors focus:bg-white focus:outline-none focus:ring-2 ${
+            className={`w-full rounded-xl border bg-surface/50 px-4 py-3 text-base sm:text-sm text-ink transition-colors focus:bg-white focus:outline-none focus:ring-2 ${
               errors.preferredDate
                 ? "border-red-400 focus:ring-red-200"
                 : "border-line focus:border-primary focus:ring-primary/20"
@@ -441,7 +441,7 @@ export default function AppointmentForm({ initialService = "" }) {
             value={formData.preferredTime}
             onChange={handleChange}
             disabled={status === "submitting"}
-            className="w-full rounded-xl border border-line bg-surface/50 px-4 py-3 text-sm text-ink transition-colors focus:bg-white focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+            className="w-full rounded-xl border border-line bg-surface/50 px-4 py-3 text-base sm:text-sm text-ink transition-colors focus:bg-white focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
           >
             <option value="">Select preferred time slot</option>
             {HOSPITAL_CONFIG.preferredTimeSlots.map((slot) => (
@@ -471,7 +471,7 @@ export default function AppointmentForm({ initialService = "" }) {
             disabled={status === "submitting"}
             aria-invalid={Boolean(errors.message)}
             aria-describedby="appt-message-warning"
-            className={`w-full rounded-xl border bg-surface/50 px-4 py-3 text-sm text-ink placeholder:text-muted/70 transition-colors focus:bg-white focus:outline-none focus:ring-2 ${
+            className={`w-full rounded-xl border bg-surface/50 px-4 py-3 text-base sm:text-sm text-ink placeholder:text-muted/70 transition-colors focus:bg-white focus:outline-none focus:ring-2 ${
               errors.message
                 ? "border-red-400 focus:ring-red-200"
                 : "border-line focus:border-primary focus:ring-primary/20"

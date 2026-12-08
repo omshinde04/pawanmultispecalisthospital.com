@@ -8,6 +8,7 @@ import ServiceCard from "@/components/ServiceCard";
 import CTASection from "@/components/CTASection";
 import MapSection from "@/components/MapSection";
 import Button from "@/components/Button";
+import Reveal from "@/components/Reveal";
 
 export const metadata = {
   title: `${HOSPITAL_CONFIG.name} | Multispeciality Hospital in Ghoti, Maharashtra`,
@@ -42,24 +43,25 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {HOSPITAL_CONFIG.trustPillars.map((pillar) => (
-              <article
-                key={pillar.id}
-                className="rounded-2xl border border-line bg-white p-6 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-primary/35 hover:shadow-md space-y-4"
-              >
-                <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-soft-blue text-primary">
-                  <IconResolver name={pillar.icon} className="h-6 w-6" />
-                </span>
-                <div className="space-y-2">
-                  <h3 className="font-heading text-lg font-bold text-navy">
-                    {pillar.title}
-                  </h3>
-                  <p className="text-sm leading-relaxed text-muted">
-                    {pillar.description}
-                  </p>
-                </div>
-              </article>
+          <div className="grid grid-cols-1 gap-5 sm:gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {HOSPITAL_CONFIG.trustPillars.map((pillar, idx) => (
+              <Reveal key={pillar.id} delay={idx * 75} className="h-full">
+                <article
+                  className="h-full rounded-2xl border border-line bg-white p-6 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-primary/35 hover:shadow-md space-y-4"
+                >
+                  <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-soft-blue text-primary ring-1 ring-primary/10">
+                    <IconResolver name={pillar.icon} className="h-6 w-6" />
+                  </span>
+                  <div className="space-y-2">
+                    <h3 className="font-heading text-lg font-bold text-navy">
+                      {pillar.title}
+                    </h3>
+                    <p className="text-sm leading-relaxed text-muted">
+                      {pillar.description}
+                    </p>
+                  </div>
+                </article>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -188,36 +190,38 @@ export default function HomePage() {
             </div>
           )}
 
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-5 sm:gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {hasVerifiedServices
-              ? HOSPITAL_CONFIG.verifiedServices.map((service) => (
-                  <ServiceCard
-                    key={service.id}
-                    title={service.title}
-                    summary={service.summary}
-                    icon={service.icon}
-                    highlights={service.highlights}
-                    actionHref={`/appointment?service=${encodeURIComponent(service.title)}`}
-                    actionLabel="Request Appointment"
-                  />
+              ? HOSPITAL_CONFIG.verifiedServices.map((service, idx) => (
+                  <Reveal key={service.id} delay={idx * 75} className="h-full">
+                    <ServiceCard
+                      title={service.title}
+                      summary={service.summary}
+                      icon={service.icon}
+                      highlights={service.highlights}
+                      actionHref={`/appointment?service=${encodeURIComponent(service.title)}`}
+                      actionLabel="Request Appointment"
+                    />
+                  </Reveal>
                 ))
-              : HOSPITAL_CONFIG.serviceEnquiryPathways.map((pathway) => (
-                  <ServiceCard
-                    key={pathway.id}
-                    title={pathway.title}
-                    summary={pathway.description}
-                    icon={pathway.icon}
-                    actionHref={
-                      pathway.id === "direct-assistance"
-                        ? HOSPITAL_CONFIG.phone.href
-                        : "/appointment"
-                    }
-                    actionLabel={
-                      pathway.id === "direct-assistance"
-                        ? `Call ${HOSPITAL_CONFIG.phone.display}`
-                        : "Submit Enquiry"
-                    }
-                  />
+              : HOSPITAL_CONFIG.serviceEnquiryPathways.map((pathway, idx) => (
+                  <Reveal key={pathway.id} delay={idx * 75} className="h-full">
+                    <ServiceCard
+                      title={pathway.title}
+                      summary={pathway.description}
+                      icon={pathway.icon}
+                      actionHref={
+                        pathway.id === "direct-assistance"
+                          ? HOSPITAL_CONFIG.phone.href
+                          : "/appointment"
+                      }
+                      actionLabel={
+                        pathway.id === "direct-assistance"
+                          ? `Call ${HOSPITAL_CONFIG.phone.display}`
+                          : "Submit Enquiry"
+                      }
+                    />
+                  </Reveal>
                 ))}
           </div>
         </div>
@@ -248,27 +252,28 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="lg:col-span-7 grid grid-cols-1 gap-5 sm:grid-cols-2">
+            <div className="lg:col-span-7 grid grid-cols-1 gap-4 sm:gap-5 sm:grid-cols-2">
               {HOSPITAL_CONFIG.whyChooseUs.map((benefit, index) => (
-                <article
-                  key={benefit.id}
-                  className="rounded-2xl border border-line bg-surface p-6 space-y-3 transition-colors hover:border-primary/35 hover:bg-white"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white text-primary shadow-xs border border-line">
-                      <IconResolver name={benefit.icon} className="h-5 w-5" />
-                    </span>
-                    <span className="font-heading text-xs font-bold text-primary/60">
-                      0{index + 1}
-                    </span>
-                  </div>
-                  <h3 className="font-heading text-lg font-bold text-navy">
-                    {benefit.title}
-                  </h3>
-                  <p className="text-sm leading-relaxed text-muted">
-                    {benefit.description}
-                  </p>
-                </article>
+                <Reveal key={benefit.id} delay={index * 75} className="h-full">
+                  <article
+                    className="h-full rounded-2xl border border-line bg-surface p-6 space-y-3 transition-all duration-300 hover:border-primary/35 hover:bg-white hover:shadow-sm"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white text-primary shadow-xs border border-line">
+                        <IconResolver name={benefit.icon} className="h-5 w-5" />
+                      </span>
+                      <span className="font-heading text-xs font-bold text-primary/60">
+                        0{index + 1}
+                      </span>
+                    </div>
+                    <h3 className="font-heading text-lg font-bold text-navy">
+                      {benefit.title}
+                    </h3>
+                    <p className="text-sm leading-relaxed text-muted">
+                      {benefit.description}
+                    </p>
+                  </article>
+                </Reveal>
               ))}
             </div>
           </div>
