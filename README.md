@@ -1,36 +1,33 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Pawan Multispeciality Hospital — Website Demo
+
+A production-ready Next.js (App Router, JavaScript, Tailwind CSS) healthcare website demo built for **Pawan Multispeciality Hospital**, Station Rd, Shramik Nagar, Ghoti, Ghoti Budruk, Maharashtra 422402.
+
+## Features
+
+- **Pages**: Home (`/`), About Us (`/about`), Services (`/services`), Doctors (`/doctors`), Facilities (`/facilities`), Appointment Enquiry (`/appointment`), Contact (`/contact`), Privacy Policy (`/privacy-policy`), and Disclaimer (`/disclaimer`).
+- **Central Configuration**: Edit `lib/hospital.js` to populate `verifiedServices`, `verifiedDoctors`, and verified hospital photography without modifying page layouts.
+- **Appointment & Contact Enquiries**: Full client + server validation (`lib/validation.js`, `/api/appointment`, `/api/contact`) with Web3Forms / Formspree support and an automatic clearly labeled **Demo Mode** fallback when credentials are not configured.
+- **SEO & Accessibility**: Dynamic `sitemap.xml`, `robots.txt`, Open Graph / Twitter metadata, JSON-LD `Hospital` structured data, semantic landmarks, and mobile sticky call/appointment actions.
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Environment Variables (Optional)
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+Copy `.env.example` to `.env.local` if you want to connect live enquiry email delivery or Plausible analytics:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `NEXT_PUBLIC_SITE_URL` — Canonical URL (Vercel automatically uses `VERCEL_URL` as fallback).
+- `ENQUIRY_PROVIDER` — `"web3forms"` or `"formspree"`.
+- `WEB3FORMS_ACCESS_KEY` / `FORMSPREE_ENDPOINT` — Provider credentials.
+- `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` — Optional privacy-first analytics domain.
 
-## Learn More
+## Production Build
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run build
+npm run start
+```
